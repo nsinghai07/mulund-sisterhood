@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><script>(function(){var ok=false;try{ok=localStorage.getItem("gs_verified")==="1"}catch(e){}try{ok=ok||sessionStorage.getItem("gs_verified")==="1"}catch(e){}if(!ok){document.documentElement.style.visibility="hidden";location.replace("verify.html")}})()</script><title>Mulund Bazaar · Mulund Sisterhood</title><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error-container":"#93000a","primary-fixed":"#b1f0ce","on-primary":"#ffffff","outline-variant":"#bfc9c1","surface-container":"#efeeea","on-surface":"#1b1c1a","on-primary-fixed":"#002114","secondary-container":"#ffbcac","on-secondary-fixed":"#341108","inverse-on-surface":"#f2f0ed","on-primary-container":"#a8e7c5","on-tertiary-fixed":"#271900","surface-bright":"#fbf9f5","surface-dim":"#dbdad6","secondary-fixed-dim":"#f9b7a7","on-secondary-container":"#7a493d","background":"#fbf9f5","on-secondary":"#ffffff","surface-container-highest":"#e4e2de","tertiary-fixed-dim":"#edc06f","on-tertiary-container":"#ffd387","secondary":"#845145","inverse-primary":"#95d4b3","primary-container":"#2d6a4f","surface":"#fbf9f5","surface-variant":"#e4e2de","on-surface-variant":"#404943","inverse-surface":"#30312e","on-background":"#1b1c1a","tertiary":"#5f4200","secondary-fixed":"#ffdad2","outline":"#707973","primary-fixed-dim":"#95d4b3","on-error":"#ffffff","tertiary-container":"#7b5910","surface-container-low":"#f5f3ef","on-tertiary":"#ffffff","error":"#ba1a1a","surface-tint":"#2c694e","on-tertiary-fixed-variant":"#5e4200","primary":"#0f5238","tertiary-fixed":"#ffdea8","on-secondary-fixed-variant":"#683a2f","on-primary-fixed-variant":"#0e5138","surface-container-lowest":"#ffffff","surface-container-high":"#eae8e4","error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","gutter":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1.5rem","space-xl":"2.5rem"},"fontFamily":{"headline-md":["Epilogue"],"display-lg":["Epilogue"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-sm":["Epilogue"],"headline-lg-mobile":["Epilogue"],"display-lg-mobile":["Epilogue"],"headline-lg":["Epilogue"],"title-lg":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-lg-mobile":["30px",{"lineHeight":"38px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.03em","fontWeight":"600"}]}}}};</script><script>
+window.MS_MOD=(function(){
+const LS={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const REASONS=['Targets or identifies a person','Hurtful or abusive','False or misleading','Spam or advertising','Something else'];
+const HIDE_NAMED_AT=3; // named posts hide after this many reports; anonymous posts hide on the first
+return{
+ REASONS,HIDE_NAMED_AT,
+ settings:()=>Object.assign({preAnon:true},LS.get('ms_mod_settings',{})),
+ setSettings:v=>LS.set('ms_mod_settings',v),
+ queue:()=>LS.get('ms_modq',[]),
+ setQueue:q=>LS.set('ms_modq',q),
+ item:id=>LS.get('ms_modq',[]).find(x=>x.id===id),
+ upsert(it){const q=LS.get('ms_modq',[]);const i=q.findIndex(x=>x.id===it.id);if(i<0)q.unshift(it);else q[i]=Object.assign(q[i],it);LS.set('ms_modq',q);return i<0?it:q[i]},
+ mine:()=>new Set(LS.get('ms_myreports',[])),
+ addMine(id){const s=LS.get('ms_myreports',[]);if(!s.includes(id)){s.push(id);LS.set('ms_myreports',s)}}
+};})();
+</script>
+<style>
+.gs-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;overflow-x:auto;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(251,249,245,.92);backdrop-filter:blur(16px);box-shadow:0 -2px 12px rgba(45,106,79,.08);scrollbar-width:none}
+.gs-tab{flex:1 0 72px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;font:600 11px/1.2 "Plus Jakarta Sans",sans-serif;color:#404943;text-decoration:none;min-height:48px;justify-content:center}
+.gs-tab.on{background:#b1f0ce;color:#0f5238}
+@media(max-width:1279px){body{padding-bottom:76px}}
+.gs-ph{background:linear-gradient(135deg,#b1f0ce,#2d6a4f 55%,#845145);display:flex;align-items:center;justify-content:center;color:#ffffffcc}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="bg-surface font-body-lg text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><a href="index.html" class="flex items-center gap-space-sm"><img alt="Mulund Sisterhood Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBifijhLlcN-t1zuZbUE9j4Je_uap6dtlGuFxGhu4JP2vFqAV9ntGwdNFKAc9s2TOxCGEA4IxpZvfin_sugnZX9OCqu-Ieuss8jwc6X7d3X9Y7UeFv_lXg6kQ9Y6dbQyf-hnObbAj58JHlaVoSb1JKPP4y-8o3_yBUKptxdtqqigHfH69yj8CjADo-li2NcfJQsLbxY7pzvF1VvFIZQkVxFIEI7BVEKundkLryBF74"/><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Mulund Sisterhood</span></a></div><nav class="hidden xl:flex items-center gap-space-md"><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="index.html">Community &amp; Buzz</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="wellness.html">Wellness &amp; Health</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="kids.html">Kids &amp; Parenting</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors bg-primary-container text-on-primary-container rounded-full px-3 py-1.5" href="bazaar.html">Mulund Bazaar</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="getaways.html">Getaways &amp; Plans</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="events.html">Events</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="festive.html">Festive &amp; Culture</a><a class="font-label-lg text-label-lg whitespace-nowrap transition-colors text-on-surface-variant hover:text-on-surface" href="verify.html">Verify Resident</a></nav><div class="flex items-center gap-space-md shrink-0"><div class="hidden 2xl:flex items-center bg-surface-container-low rounded-full px-3 py-1.5 gap-space-xs w-48 xl:w-56"><span class="material-symbols-outlined text-on-surface-variant text-lg">search</span><input class="bg-transparent outline-none w-full font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant" placeholder="Search community..." type="text"/></div><button aria-label="Notifications" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors flex items-center justify-center" type="button"><span class="material-symbols-outlined">notifications</span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0zVoYcEEDBLmT-ipwftPNzJxbTKu3p5BnNYZxjuVwFZc5EV0uZIon4vPTBio_7KgG47HPg0dFHh6hbswZaFGgeQGWbUSjMDnrZNZKAUYU1s-7K2hlGTcjc_ssGbN_hHZLJ3T3eX_-tKH_vlzI6gTzT8yKHyNoqyS87EFMSznXorrCL0fKUn22HfRZvVZT839EgrYa0zs_A2t_CCh_Yta9RG4a9dv_NUc_L1n9kiQ"/></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Editorial Bar & Filter Tabs -->
+<section class="w-full max-w-7xl mx-auto px-6 lg:px-12 pt-8 pb-6">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Mulund • East & West</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Verified Residents Only</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Mulund Bazaar &amp; Group Shopping</h2>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="bg-surface-container-low rounded-full px-4 py-2 flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-lg text-label-lg text-on-surface">42 Active Listings</span>
+</div>
+<button class="bg-primary text-on-primary rounded-full px-5 py-2.5 font-label-lg text-label-lg hover:bg-primary-container transition-colors flex items-center gap-space-xs shadow-sm" onclick="openToast('Listing form opening for verified Mulund Sisterhood members...')" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>List an Item</span>
+</button>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center gap-space-sm mt-8" id="bazaar-filters">
+<button class="filter-tab bg-primary text-on-primary rounded-full px-5 py-2 font-label-lg text-label-lg transition-all shadow-sm" data-filter="all" type="button">All</button>
+<button class="filter-tab bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-5 py-2 font-label-lg text-label-lg transition-all" data-filter="pre-loved" type="button">Pre-Loved Closet</button>
+<button class="filter-tab bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-5 py-2 font-label-lg text-label-lg transition-all" data-filter="group-buys" type="button">Group Buys</button>
+<button class="filter-tab bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-5 py-2 font-label-lg text-label-lg transition-all" data-filter="home-bakers" type="button">Home Bakers &amp; Tiffins</button>
+<button class="filter-tab bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface rounded-full px-5 py-2 font-label-lg text-label-lg transition-all" data-filter="trunk-shows" type="button">Boutique Trunk Shows</button>
+</div>
+</section>
+<!-- Featured Group Buy Banner -->
+<section class="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-12">
+<div class="relative rounded-xl bg-primary-container text-on-primary-container overflow-hidden shadow-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+<div class="lg:col-span-7 p-8 lg:p-12 flex flex-col justify-between gap-space-lg relative z-10">
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed rounded-full px-3 py-1 font-label-sm text-label-sm uppercase tracking-wider">Featured Group Buy</span>
+<span class="bg-primary text-on-primary rounded-full px-3 py-1 font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                Closes Sunday, 8 PM
+              </span>
+</div>
+<h3 class="font-headline-md text-headline-md lg:font-headline-lg lg:text-headline-lg text-on-primary">
+              Direct Ratnagiri Alphonso Mango &amp; Organic Veggies Bulk Order — <span id="featured-flats-count">18</span> Flats Joined
+            </h3>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl">
+              Farm-direct carbide-free Alphonso mangoes (1 dozen wooden crate) &amp; pesticide-free leafy greens harvested Saturday morning. Doorstep delivery in Nahur &amp; Panch Rasta lobbies.
+            </p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-lg pt-2">
+<!-- Progress Ring + Price -->
+<div class="flex items-center gap-space-lg">
+<div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+<svg class="w-16 h-16 -rotate-90" viewbox="0 0 64 64">
+<circle class="text-primary opacity-40" cx="32" cy="32" fill="none" r="26" stroke="currentColor" stroke-width="5"></circle>
+<circle class="text-tertiary-fixed transition-all duration-500" cx="32" cy="32" fill="none" id="featured-progress-ring" r="26" stroke="currentColor" stroke-dasharray="163.36" stroke-dashoffset="45.74" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-on-primary" id="featured-percent">72%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase tracking-wider">Bulk Tier Price</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-primary">₹1,150</span>
+<span class="font-body-md text-body-md text-on-primary-container line-through">₹1,600</span>
+</div>
+</div>
+</div>
+<button class="bg-tertiary-fixed text-on-tertiary-fixed hover:bg-tertiary-fixed-dim rounded-full px-6 py-3 font-label-lg text-label-lg transition-all shadow-md flex items-center justify-center gap-space-xs shrink-0" id="join-featured-btn" onclick="joinFeaturedGroupBuy()" type="button">
+<span class="material-symbols-outlined text-lg">group_add</span>
+<span>Join Group Buy</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative min-h-[260px] lg:min-h-full">
+<img class="w-full h-full object-cover" data-alt="Sunlit woven bamboo basket overflowing with ripe golden Ratnagiri Alphonso mangoes and fresh organic green vegetables on a warm cream linen cloth, soft morning sunlight, botanical emerald sage leaves in the background, editorial food photography, warm minimalism aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI2ER9cFq5q4pBFcA1bHWO9gCDwQycstOwxJ0yeTwuWKw72cXVL4iVTkig9XcvmxjdfXWTjA5Y71kIZHKwM0R4kEWMw9HHKMx7QUQ-E29SU4wtGPP8qO1Zt4yX3H69ILjn4i4OL-ANv9qJG_QO3jRweADccbpGDLSiKwF_a5XqrR9kB8a4gcQ-r_4gG_X7FI8TdXdf0G98sYf5Wej_S5GLGxuaLCKW4143mkLt9Jo"/>
+<div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-primary-container/80 via-primary-container/20 to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-16">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="bazaar-grid">
+<!-- Card 1: Pre-Loved Designer Saree -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="pre-loved">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Handwoven emerald green and antique gold Banarasi silk saree draped gracefully on a warm cream wooden chair, soft natural window light, lush indoor botanical plant in background, upscale editorial fashion photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARnastDOxZBtpUPWobY797r-eKk41iB8Pu0XHTDy3FUgFU1PlL2oLXvGb9zUPmsQnBP4S3ylPkP-vhwquX8t4XJbTfVWc1oAJnaAaXFi0Vt344-NIGOahjhqQ7wVRob0z73ZV5_zRGoEaYCzJbBC4TyCcS0_tkYxLbF3PBNCQd2CJtpj3LL6GooR43A74pDB2rfzxmAAVl_C18Xtwbf1V6XHygFfG2dx-7m1YmBz8"/>
+<span class="absolute top-4 left-4 bg-surface/90 backdrop-blur-md text-on-surface rounded-full px-3 py-1 font-label-sm text-label-sm">Pre-Loved Closet</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Listed by Priya • Nahur</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹4,200</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Banarasi Katan Silk Saree (Worn Once)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              Deep emerald with antique zari border and unstitched blouse piece. Dry-cleaned and stored in muslin.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pickup: Nahur Lobby</span>
+<button class="bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('Message thread opened with Priya (Nahur)')" type="button">
+<span class="material-symbols-outlined text-base">chat_bubble_outline</span>
+<span>Message Seller</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Home Bakers & Tiffins -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="home-bakers">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Artisanal dark Belgian chocolate truffle cake topped with edible gold leaf and fresh berries on a ceramic pedestal, warm cream linen table, soft morning light, bakery editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ3xsLqEtP2ys_kRiIcdhQsMF27Eiy52TAGFG3JXxj3aquK0SIJEvAVxvKLj7pZDQRozft06ntm_YGAeJTOZvmKXx_WREToCGEPr8V1NJsPxXF-hInYWVxLegCJa7pJpxudRAt2LLd6CuuTjfCHktH0Cmdgah6U_uopiRtUM142E9PNq3etLoeNMkv9_6VdUMLU_evZti7vdw5WoUSjfbyl2K31nnpHApffuWjvmI"/>
+<span class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-fixed rounded-full px-3 py-1 font-label-sm text-label-sm">Home Bakers &amp; Tiffins</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Listed by Ananya • Panch Rasta</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹750</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Eggless Belgian Chocolate Truffle Cake (500g)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              Freshly baked to order with 54% Callebaut dark chocolate. Weekend slots open for Friday &amp; Saturday.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Freshly Baked</span>
+<button class="bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('Message thread opened with Ananya (Panch Rasta)')" type="button">
+<span class="material-symbols-outlined text-base">chat_bubble_outline</span>
+<span>Message Seller</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Kids' Books & Toys -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="pre-loved">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Montessori natural wooden rainbow stacker toy and colorful illustrated children storybooks arranged neatly on a warm cream woven rug, soft daylight, warm minimalism nursery aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOO5uB6bF88HCYiRJqmDXd1IP7OFGd5opj4LHqBReDCjvLeVncsPY2QfF7Qe0IgRibCGdZZWIxNQe9tFwrmDLb7lt-JNHiVa9bDZTQ2GHfJNlvk_ud8Q6mK9WCTmsj6sJSnQYKrIi__8Mep34zzAfdxFrEy6HbE_ZOasgN6yWr5vKiViCz1CdvPqwpa0h82m5_mB8Z7M1tb9gkvPKfCRCXItQ-OvLZynMeEPHuSf8"/>
+<span class="absolute top-4 left-4 bg-surface/90 backdrop-blur-md text-on-surface rounded-full px-3 py-1 font-label-sm text-label-sm">Pre-Loved Closet</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Listed by Sneha • Yogi Hill</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹850</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Montessori Wooden Toy Bundle + 6 Storybooks</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              Gently used Shumee wooden blocks and Usborne lift-the-flap books for ages 2–5. Like-new condition.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ages 2–5 yrs</span>
+<button class="bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('Message thread opened with Sneha (Yogi Hill)')" type="button">
+<span class="material-symbols-outlined text-base">chat_bubble_outline</span>
+<span>Message Seller</span>
+</button>
+</div>
+</article>
+<!-- Card 4: Homemade Pickles -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="home-bakers">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Traditional glass jar of homemade Indian mango pickle aam ka achar with mustard oil and spices on a rustic warm cream table, fresh curry leaves, warm natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC00WaXdwoLSBVaDDNwhpGHBa6-7Nd9MkA2SXJRrpnjWVvCSqyjaS1BjqlePI4ctbVVmMYxlsCZ_ndVxJQm5ggYoWvh5iXjqTmtVba3VaCJ-G3xi1smokLnenHM6yaLR9w0AaVmMWgKz9jF0kETjgXb6GmnuhviJnpNmWY2cnm0qDKzKDBIpu3k8OFjV38YC0F674-kGBipSTnirZ6kAm2PdOmBa2Wsgy6UcA9GNPg"/>
+<span class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-fixed rounded-full px-3 py-1 font-label-sm text-label-sm">Home Bakers &amp; Tiffins</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Listed by Sunita • Gavanpada</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹380</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Homemade Gujarati Chhundo &amp; Aam Ka Achar</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              Sun-dried Kesar mangoes in cold-pressed mustard oil, zero preservatives. 500g sterilized glass jar.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">500g Glass Jar</span>
+<button class="bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('Message thread opened with Sunita (Gavanpada)')" type="button">
+<span class="material-symbols-outlined text-base">chat_bubble_outline</span>
+<span>Message Seller</span>
+</button>
+</div>
+</article>
+<!-- Card 5: Group Buy Cold-Pressed Oils -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="group-buys">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Amber glass bottles of cold-pressed wood-churned coconut and groundnut oil with fresh coconuts on a warm cream stone counter, botanical sage leaves, clean editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhG0X1-9ZZ1tzLenpgCjJy-WW3ocatuGsOVEK15pZ9V1HKqzWfgKdUAIGsiciZM_i3HEMOpnlEGrxOYmCB_TGYXBuWjkvj_LZxtVbSA12bj8fK2hmv0hDSKTkkTpFbkEgKtKUrADCP5BSZIf7BKZS0f6B_3z6lB1xGYX_GtAaVZCNd0y78-Wx7AREzsWFW45cvO2pDYPdSQN2t52u97qQZqI4OO1D2kwclfQfYa4I"/>
+<span class="absolute top-4 left-4 bg-tertiary-fixed text-on-tertiary-fixed rounded-full px-3 py-1 font-label-sm text-label-sm">Group Buys</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Host: Kavita • Mulund East</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹620</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Wood-Pressed Groundnut &amp; Coconut Oil (2L)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              9 flats joined so far. Direct from Kolhapur ghani mill, 20% off MRP when we hit 15 flats.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-primary">9 / 15 Flats Joined</span>
+<button class="bg-primary text-on-primary hover:bg-primary-container rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('You joined the Wood-Pressed Oil Group Buy!')" type="button">
+<span class="material-symbols-outlined text-base">group_add</span>
+<span>Join Group Buy</span>
+</button>
+</div>
+</article>
+<!-- Card 6: Boutique Trunk Show -->
+<article class="bazaar-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="trunk-shows">
+<div>
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Rack of pastel sage green and blush pink handblock printed mulmul cotton kurtas in a sunlit living room boutique pop-up, warm cream walls, indoor plants, editorial lifestyle photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWSK0_YsCxXCG_Y764Twaxa57enwaRHfDB0PW9FAfR9AxszT33MUQrACaQnYCNPBwDz5hqngeNjSSHiQWvLRUM9vWBzBDkZUIkT93Ul5wxrzFKp0yiaMpodLHSbs4jnd9gbJcphILb6ksQm-Wtv6LK-VFf4c9aEtIq6Pc02ccSm2v9bdkjjjXXxADKIS4mroCIDIJ9gaQ1fGFkQdGXCkIVa3Fs-azg8BZ2NyueQXc"/>
+<span class="absolute top-4 left-4 bg-primary-fixed text-on-primary-fixed rounded-full px-3 py-1 font-label-sm text-label-sm">Boutique Trunk Shows</span>
+</div>
+<div class="p-6 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="bg-surface-container-low text-primary rounded-full px-3 py-1 font-label-sm text-label-sm">Hosted by Ritu • Nahur</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">₹1,850</span>
+</div>
+<h4 class="font-title-lg text-title-lg text-on-surface mt-1">Jaipur Handblock Mulmul Kurtas &amp; Festive Lehengas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+              Exclusive Saturday Community Hall Lounge preview (11 AM – 6 PM). Custom sizes &amp; trial available.
+            </p>
+</div>
+</div>
+<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sat • Community Hall</span>
+<button class="bg-surface-container-low hover:bg-primary hover:text-on-primary text-primary rounded-full px-4 py-2 font-label-lg text-label-lg transition-colors flex items-center gap-space-xs" onclick="openToast('Message thread opened with Ritu (Nahur)')" type="button">
+<span class="material-symbols-outlined text-base">chat_bubble_outline</span>
+<span>Message Seller</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+<!-- ===== Pre-Loved Buy & Sell ===== -->
+<section id="preloved" class="mt-space-xl pt-space-xl border-t border-surface-container">
+<style>
+.pl-chip[aria-pressed=true]{background:#0f5238;color:#fff}
+.pl-in{width:100%;border-radius:12px;background:#f5f3ef;padding:11px 13px;font:16px "Plus Jakarta Sans",sans-serif;outline:none}.pl-in:focus{box-shadow:0 0 0 2px #2d6a4f}
+.pl-modal{position:fixed;inset:0;z-index:80;background:rgba(27,28,26,.45);display:none;align-items:flex-end;justify-content:center;padding:16px}.pl-modal.open{display:flex}
+@media(min-width:640px){.pl-modal{align-items:center}}
+.pl-img{aspect-ratio:4/3;width:100%;object-fit:cover;display:block}
+.pl-ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#fff}
+.pl-ph .material-symbols-outlined{font-size:56px;opacity:.9}
+.pl-sold{filter:grayscale(.85);opacity:.75}
+.pl-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+</style>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div><p class="font-label-lg text-label-lg text-primary flex items-center gap-1"><span class="material-symbols-outlined text-lg">recycling</span>Second-hand · Verified members only</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg">Pre-Loved Buy &amp; Sell</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Give furniture, gadgets, kids' things and clothes a second home with women across Mulund. Chat through the site first; your number stays private until you choose to share it.</p></div>
+<div class="flex gap-space-sm shrink-0"><button type="button" id="plMine" class="min-h-[44px] px-5 rounded-full bg-surface-container-low font-label-lg text-label-lg flex items-center gap-2"><span class="material-symbols-outlined">inventory_2</span>My Listings <span id="plMineN" class="px-2 rounded-full bg-error text-on-error font-label-sm text-label-sm hidden"></span></button>
+<button type="button" class="pl-sell min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2"><span class="material-symbols-outlined">sell</span>Sell an Item</button></div>
+</div>
+<div class="flex flex-col lg:flex-row gap-space-md mb-space-md">
+<label class="flex items-center gap-2 bg-surface-container-low rounded-full px-4 py-2 lg:w-80"><span class="material-symbols-outlined text-on-surface-variant">search</span><input id="plQ" type="search" class="bg-transparent outline-none w-full font-body-md text-body-md" placeholder="Search sofa, cycle, pram..."/></label>
+<select id="plArea" class="bg-surface-container-low rounded-full px-4 min-h-[44px] font-label-lg text-label-lg" aria-label="Area"></select>
+<select id="plSort" class="bg-surface-container-low rounded-full px-4 min-h-[44px] font-label-lg text-label-lg" aria-label="Sort"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+<label class="flex items-center gap-2 font-label-lg text-label-lg min-h-[44px]"><input id="plHideSold" type="checkbox" checked class="w-5 h-5 accent-[#0f5238]"/>Hide sold</label>
+</div>
+<div id="plChips" class="flex gap-space-sm overflow-x-auto pb-2 mb-space-md" style="scrollbar-width:none"></div>
+<div id="plGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter"></div>
+<p id="plEmpty" class="hidden text-center py-space-xl font-body-lg text-body-lg text-on-surface-variant">Nothing matches yet. Try another category, or list something yourself.</p>
+<p class="mt-space-md font-label-sm text-label-sm text-on-surface-variant">Sample listings for the preview.</p>
+<div class="mt-space-lg rounded-xl bg-tertiary-fixed text-on-tertiary-fixed p-space-lg grid md:grid-cols-[auto_1fr] gap-space-lg">
+<span class="material-symbols-outlined text-4xl">handshake</span>
+<div><h3 class="font-title-lg text-title-lg mb-space-sm">Safe buying &amp; selling</h3>
+<ul class="grid sm:grid-cols-2 gap-x-space-xl gap-y-1 font-body-md text-body-md list-disc pl-5">
+<li>Meet in a society lobby, station area or other public place.</li><li>Check the item properly before you pay.</li>
+<li>Pay by UPI at pickup. Never pay an advance to someone you haven't met.</li><li>Don't share OTPs, and never scan a QR code to "receive" money.</li>
+<li>Not allowed: medicines, alcohol, weapons, fake branded goods, animals.</li><li>Something wrong? Report the listing and an admin will review it.</li></ul></div></div>
+</section>
+
+<!-- Sell modal -->
+<div id="plSellM" class="pl-modal" role="dialog" aria-modal="true" aria-labelledby="plSellT">
+<form id="plForm" class="bg-surface-container-lowest rounded-xl p-space-lg w-full max-w-lg flex flex-col gap-space-md max-h-[92vh] overflow-y-auto" novalidate>
+<div class="flex justify-between items-center"><h2 id="plSellT" class="font-headline-sm text-headline-sm">Sell an item</h2><button type="button" class="pl-x w-11 h-11 rounded-full hover:bg-surface-container flex items-center justify-center" aria-label="Close"><span class="material-symbols-outlined">close</span></button></div>
+<div><p class="font-label-lg text-label-lg mb-1">Photos (up to 3)</p><div class="flex items-center gap-2 pl-thumbs flex-wrap"><div id="fPics" class="flex gap-2"></div><label class="w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center cursor-pointer" aria-label="Add photos"><span class="material-symbols-outlined">add_a_photo</span><input id="fFile" type="file" accept="image/*" multiple class="sr-only"/></label></div></div>
+<label class="flex flex-col gap-1 font-label-lg text-label-lg">What are you selling?<input id="fT" class="pl-in" maxlength="70" placeholder="e.g., 3-seater fabric sofa"/></label>
+<div class="grid grid-cols-2 gap-space-md"><label class="flex flex-col gap-1 font-label-lg text-label-lg">Category<select id="fC" class="pl-in"></select></label>
+<label class="flex flex-col gap-1 font-label-lg text-label-lg">Condition<select id="fCond" class="pl-in"><option>Like new</option><option selected>Good</option><option>Fair</option><option>Needs repair</option></select></label></div>
+<div class="grid grid-cols-2 gap-space-md items-end"><label class="flex flex-col gap-1 font-label-lg text-label-lg">Price (₹)<input id="fP" type="number" min="0" inputmode="numeric" class="pl-in"/></label>
+<label class="flex items-center gap-2 font-body-md text-body-md min-h-[48px]"><input id="fFree" type="checkbox" class="w-5 h-5 accent-[#0f5238]"/>Give away free</label></div>
+<label class="flex items-center gap-2 font-body-md text-body-md"><input id="fNeg" type="checkbox" checked class="w-5 h-5 accent-[#0f5238]"/>Open to offers</label>
+<div class="grid grid-cols-2 gap-space-md"><label class="flex flex-col gap-1 font-label-lg text-label-lg">Area<select id="fA" class="pl-in"></select></label>
+<label class="flex flex-col gap-1 font-label-lg text-label-lg">Pickup<input id="fPick" class="pl-in" maxlength="50" placeholder="e.g., Building lobby"/></label></div>
+<label class="flex flex-col gap-1 font-label-lg text-label-lg">Details<textarea id="fD" rows="3" maxlength="400" class="pl-in" placeholder="Age, brand, size, any flaws, why you're selling"></textarea></label>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Don't add your phone number here. Buyers message you through the site, and you decide when to share it.</p>
+<p id="fErr" class="hidden text-error font-label-lg text-label-lg"></p>
+<button class="bg-primary text-on-primary rounded-full py-3 font-label-lg text-label-lg" type="submit">Post Listing</button>
+</form></div>
+
+<!-- Generic modal -->
+<div id="plM" class="pl-modal" role="dialog" aria-modal="true" aria-labelledby="plMT">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg w-full max-w-lg flex flex-col gap-space-md max-h-[92vh] overflow-y-auto">
+<div class="flex justify-between items-start gap-2"><h2 id="plMT" class="font-headline-sm text-headline-sm"></h2><button type="button" class="pl-x w-11 h-11 rounded-full hover:bg-surface-container flex items-center justify-center shrink-0" aria-label="Close"><span class="material-symbols-outlined">close</span></button></div>
+<div id="plMB" class="flex flex-col gap-space-md font-body-md text-body-md"></div></div></div>
+<div id="plToast" class="fixed left-1/2 -translate-x-1/2 bottom-24 xl:bottom-8 z-[90] bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-full font-label-lg text-label-lg shadow-lg hidden"></div>
+
+<script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+const toast=m=>{const t=$('plToast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hidden'),2600)};
+const AREAS=['Mulund West','Mulund East','Nahur','Mulund Colony','Yogi Hill','Panch Rasta','Navghar','Gavanpada'];
+const CATS=[{id:'furn',n:'Furniture',i:'chair',bg:'#845145,#c98a72'},{id:'elec',n:'Electronics & Appliances',i:'devices',bg:'#30312e,#5b5e57'},{id:'kids',n:'Kids & Baby',i:'child_friendly',bg:'#3d5a80,#7fa3c7'},{id:'cloth',n:'Clothes & Accessories',i:'checkroom',bg:'#a0475b,#e39aa6'},{id:'book',n:'Books & Study',i:'menu_book',bg:'#4b3f72,#8f7fc4'},{id:'home',n:'Home & Kitchen',i:'kitchen',bg:'#7b5910,#edc06f'},{id:'fit',n:'Fitness & Sports',i:'pedal_bike',bg:'#0f5238,#2d6a4f'},{id:'free',n:'Free / Giveaway',i:'redeem',bg:'#2d6a4f,#b1f0ce'}];
+const C=Object.fromEntries(CATS.map(c=>[c.id,c]));
+let me={name:'Member',tower:'Mulund West'};try{me=Object.assign(me,JSON.parse(localStorage.getItem('gs_member')||'{}'))}catch(e){}
+const myName=(me.name||'Member').split(' ')[0];
+const H=36e5,now=Date.now();
+const SEED=[
+ ['furn','3-seater fabric sofa, grey',8500,'Good',true,'Mulund West','Rashmi','Building lobby, near R Mall','4 years old, no stains or tears. Moving to a smaller flat. You arrange the tempo.',5,3],
+ ['elec','Samsung 7 kg front-load washing machine',9000,'Good',true,'Mulund East','Kavita','Building lobby','Working perfectly, serviced in June. Selling as we got a washer-dryer.',30,2],
+ ['kids','Baby stroller with rain cover',2200,'Like new',true,'Nahur','Farzana','Nahur station (E)','Used for 8 months. Reclines fully, folds one-handed.',52,4],
+ ['kids','Kids\' bicycle with trainer wheels (ages 4–7)',1500,'Good',false,'Yogi Hill','Sonal','Society gate','Hero brand, new tyres last year.',70,1],
+ ['cloth','Kanjeevaram silk saree, maroon & gold',6500,'Like new',true,'Mulund Colony','Neha','Building lobby','Worn once for a wedding, dry-cleaned, with blouse piece.',9,2],
+ ['book','Std 10 SSC Maharashtra board textbooks + guides',600,'Good',false,'Panch Rasta','Pooja','Panch Rasta','All subjects, some pencil marks. 2025 syllabus.',26,0],
+ ['home','Prestige 3-burner gas stove',1800,'Fair',true,'Navghar','Meenal','Navghar road','Works well, one knob is a little stiff.',100,1],
+ ['fit','Treadmill, foldable, 2 HP',12000,'Good',true,'Mulund West','Divya','Ground floor, you pick up','Barely used during work from home. Manual included.',4,6],
+ ['free','Moving-out giveaway: plant pots & curtain rods',0,'Good',false,'Gavanpada','Anjali','Society gate','6 clay pots and 3 curtain rods. Free to whoever picks up this weekend.',3,2],
+ ['elec','iPad 9th gen, 64 GB, with cover',14500,'Like new',true,'Nahur','Ritu','Nahur station (W)','Bought 2024, battery 91%. Box and bill available.',14,5]];
+let L=LS.get('ms_preloved',null);
+if(!L){L=SEED.map(([cat,t,p,cond,neg,area,seller,pick,d,ago,int],i)=>({id:'pl'+i,cat,t,p,cond,neg,area,seller:seller+', '+area,mine:false,pick,d,at:now-ago*H,status:'available',pics:[],int:Array.from({length:int},(_,j)=>({who:['Priya, Nahur','Sneha, Yogi Hill','Komal, Panch Rasta','Hema, Mulund East','Tanvi, Mulund West','Isha, Navghar'][(i+j)%6],msg:'Is this still available?',offer:null,at:now-(j+1)*H}))}));LS.set('ms_preloved',L)}
+const save=()=>{if(!LS.set('ms_preloved',L))toast('Storage is full on this device. Remove a photo or listing.')};
+const myInt=new Set(LS.get('ms_pl_myint',[])),saved=new Set(LS.get('ms_pl_saved',[]));
+let cat='all',q='',ar='',sort='new',hideSold=true;
+$('plArea').innerHTML='<option value="">All of Mulund</option>'+AREAS.map(a=>`<option>${a}</option>`).join('');
+$('fA').innerHTML=AREAS.map(a=>`<option${a===me.tower?' selected':''}>${a}</option>`).join('');
+$('fC').innerHTML=CATS.filter(c=>c.id!=='free').map(c=>`<option value="${c.id}">${c.n}</option>`).join('');
+const ago=t=>{const h=Math.round((Date.now()-t)/H);return h<1?'Just now':h<24?h+'h ago':Math.round(h/24)+'d ago'};
+const modHidden=id=>{const M=window.MS_MOD;const it=M&&M.item('pl:'+id);return it&&(it.status==='pending'||it.status==='removed')};
+const pic=x=>x.pics&&x.pics[0]?`<img class="pl-img ${x.status==='sold'?'pl-sold':''}" src="${x.pics[0]}" alt="${esc(x.t)}"/>`:`<div class="pl-ph ${x.status==='sold'?'pl-sold':''}" style="background:linear-gradient(135deg,${C[x.cat].bg})"><span class="material-symbols-outlined">${C[x.cat].i}</span></div>`;
+const price=x=>x.p===0?'<span class="text-primary">Free</span>':rs(x.p);
+function chips(){$('plChips').innerHTML=[{id:'all',n:'All items',i:'apps'}].concat(CATS).map(c=>`<button type="button" class="pl-chip shrink-0 flex items-center gap-1 px-4 min-h-[44px] rounded-full bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg" data-pc="${c.id}" aria-pressed="${c.id===cat}"><span class="material-symbols-outlined text-lg">${c.i}</span>${c.n}</button>`).join('')}
+function grid(){let V=L.filter(x=>!modHidden(x.id)&&(cat==='all'||(cat==='free'?x.p===0:x.cat===cat))&&(!ar||x.area===ar)&&(!hideSold||x.status!=='sold')&&(!q||(x.t+' '+x.d+' '+C[x.cat].n).toLowerCase().includes(q)));
+ V.sort(sort==='lo'?(a,b)=>a.p-b.p:sort==='hi'?(a,b)=>b.p-a.p:(a,b)=>b.at-a.at);
+ $('plEmpty').classList.toggle('hidden',V.length>0);
+ $('plGrid').innerHTML=V.map(x=>`<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+ <button type="button" data-open="${x.id}" class="relative block text-left" aria-label="View ${esc(x.t)}">${pic(x)}
+ ${x.status!=='available'?`<span class="absolute top-3 left-3 pill px-3 py-1 rounded-full font-label-sm text-label-sm ${x.status==='sold'?'bg-inverse-surface text-inverse-on-surface':'bg-tertiary-fixed text-on-tertiary-fixed'}">${x.status==='sold'?'Sold':'Reserved'}</span>`:''}
+ ${x.mine?'<span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Yours</span>':''}</button>
+ <div class="p-space-md flex flex-col gap-1 flex-1">
+ <div class="flex items-start justify-between gap-2"><p class="font-title-lg text-title-lg" style="white-space:nowrap">${price(x)}</p>${x.neg&&x.p>0?'<span class="px-2 py-0.5 rounded-full bg-surface-container-low font-label-sm text-label-sm">Open to offers</span>':''}</div>
+ <h3 class="font-title-md text-title-md text-on-surface">${esc(x.t)}</h3>
+ <p class="font-label-sm text-label-sm text-on-surface-variant">${esc(x.cond)} · ${esc(x.area)} · ${ago(x.at)}</p>
+ <p class="font-label-sm text-label-sm text-on-surface-variant">Seller: ${esc(x.mine?'You':x.seller)}${x.int.length?' · '+x.int.length+' interested':''}</p>
+ <div class="mt-auto pt-space-sm flex gap-2">${x.mine?`<button type="button" data-manage="${x.id}" class="flex-1 min-h-[44px] rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg">Manage</button>`:
+ `<button type="button" data-int="${x.id}" ${x.status==='sold'?'disabled':''} class="flex-1 min-h-[44px] rounded-full font-label-lg text-label-lg ${myInt.has(x.id)?'bg-primary-fixed text-on-primary-fixed':'bg-primary text-on-primary'} disabled:opacity-50">${x.status==='sold'?'Sold':myInt.has(x.id)?'✓ Message sent':"I'm Interested"}</button>
+ <button type="button" data-save="${x.id}" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center" aria-label="Save" aria-pressed="${saved.has(x.id)}"><span class="material-symbols-outlined" style="${saved.has(x.id)?"font-variation-settings:'FILL' 1;color:#ba1a1a":''}">favorite</span></button>`}</div></div></article>`).join('');
+ const n=L.filter(x=>x.mine).reduce((a,x)=>a+x.int.filter(i=>!i.seen).length,0);$('plMineN').textContent=n;$('plMineN').classList.toggle('hidden',!n)}
+const open=(t,b)=>{$('plMT').textContent=t;$('plMB').innerHTML=b;$('plM').classList.add('open')};
+const close=()=>{document.querySelectorAll('.pl-modal').forEach(m=>m.classList.remove('open'))};
+function detail(x){open(x.t,`${x.pics.length?`<div class="flex gap-2 overflow-x-auto" style="scroll-snap-type:x mandatory">${x.pics.map(p=>`<img src="${p}" alt="" class="rounded-xl w-full max-w-[420px]" style="scroll-snap-align:start"/>`).join('')}</div>`:pic(x)}
+ <p class="font-headline-sm text-headline-sm">${price(x)} ${x.neg&&x.p>0?'<span class="font-label-sm text-label-sm text-on-surface-variant">· open to offers</span>':''}</p>
+ <p class="font-label-lg text-label-lg text-on-surface-variant">${esc(C[x.cat].n)} · ${esc(x.cond)} · ${esc(x.area)}</p>
+ <p>${esc(x.d||'')}</p><p class="flex items-center gap-1"><span class="material-symbols-outlined text-lg">location_on</span>Pickup: ${esc(x.pick||x.area)}</p>
+ <p class="font-label-sm text-label-sm text-on-surface-variant">Listed by ${esc(x.mine?'you':x.seller)} · ${ago(x.at)}</p>
+ ${x.mine?'':`<div class="flex gap-2"><button type="button" data-int="${x.id}" class="flex-1 min-h-[44px] rounded-full bg-primary text-on-primary font-label-lg text-label-lg" ${x.status==='sold'?'disabled':''}>${myInt.has(x.id)?'Send another message':"I'm Interested"}</button><button type="button" data-rep="${x.id}" class="min-h-[44px] px-4 rounded-full text-error font-label-lg text-label-lg flex items-center gap-1"><span class="material-symbols-outlined text-lg">flag</span>Report</button></div>`}`)}
+function interest(x){open('Message '+x.seller.split(',')[0],`<p class="font-title-md text-title-md">${esc(x.t)} · ${price(x)}</p>
+ <label class="flex flex-col gap-1 font-label-lg text-label-lg">Your message<textarea id="iMsg" rows="3" maxlength="300" class="pl-in">Hi! Is the ${esc(x.t.toLowerCase())} still available? When can I see it?</textarea></label>
+ ${x.neg&&x.p>0?`<label class="flex flex-col gap-1 font-label-lg text-label-lg">Your offer (optional, ₹)<input id="iOffer" type="number" min="1" class="pl-in" placeholder="${Math.round(x.p*.9)}"/></label>`:''}
+ <p class="font-label-sm text-label-sm text-on-surface-variant">She'll see your first name and area. Your phone number isn't shared unless you add it later.</p>
+ <p id="iErr" class="hidden text-error font-label-lg text-label-lg"></p>
+ <button type="button" data-send="${x.id}" class="min-h-[44px] rounded-full bg-primary text-on-primary font-label-lg text-label-lg">Send Message</button>`)}
+function manage(x){x.int.forEach(i=>i.seen=true);save();grid();
+ open('Manage listing',`<div class="flex gap-space-md items-center"><div class="w-24 shrink-0 rounded-lg overflow-hidden">${pic(x)}</div><div><p class="font-title-md text-title-md">${esc(x.t)}</p><p class="font-label-lg text-label-lg">${price(x)} · <span class="text-primary">${x.status==='available'?'Available':x.status==='reserved'?'Reserved for '+esc(x.buyer||''):'Sold'}</span></p></div></div>
+ <div class="flex flex-wrap gap-2">${x.status!=='sold'?`<button type="button" data-st="${x.id}:sold" class="min-h-[44px] px-4 rounded-full bg-primary text-on-primary font-label-lg text-label-lg">Mark as sold</button>`:''}${x.status!=='available'?`<button type="button" data-st="${x.id}:available" class="min-h-[44px] px-4 rounded-full bg-surface-container-low font-label-lg text-label-lg">Mark available again</button>`:''}
+ <label class="flex items-center gap-2 font-label-lg text-label-lg">Price ₹<input id="mPrice" type="number" min="0" value="${x.p}" class="pl-in w-28"/></label><button type="button" data-price="${x.id}" class="min-h-[44px] px-4 rounded-full bg-surface-container-low font-label-lg text-label-lg">Update</button></div>
+ <h3 class="font-title-md text-title-md">Interested buyers (${x.int.length})</h3>
+ ${x.int.length?x.int.slice().reverse().map((i,k)=>{const idx=x.int.length-1-k;return `<div class="rounded-xl bg-surface-container-low p-space-md"><p class="font-title-md text-title-md">${esc(i.who)}${i.offer?` <span class="text-primary">offered ${rs(i.offer)}</span>`:''}</p><p>"${esc(i.msg)}"</p><p class="font-label-sm text-label-sm text-on-surface-variant">${ago(i.at)}</p>
+ ${x.status==='available'?`<button type="button" data-res="${x.id}:${idx}" class="mt-2 min-h-[40px] px-4 rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg">Reserve for her</button>`:x.buyer===i.who?'<p class="mt-1 font-label-lg text-label-lg text-primary">Reserved for her. Share your pickup time and number in chat when ready.</p>':''}</div>`}).join(''):'<p class="text-on-surface-variant">No messages yet. Listings with clear photos get more interest.</p>'}
+ ${!confirmDel?`<button type="button" data-del="${x.id}" class="self-start text-error font-label-lg text-label-lg underline">Delete listing</button>`:`<div class="flex gap-2 items-center"><span>Delete this listing permanently?</span><button type="button" data-delok="${x.id}" class="min-h-[40px] px-4 rounded-full bg-error text-on-error font-label-lg text-label-lg">Delete</button><button type="button" data-delno="${x.id}" class="min-h-[40px] px-4 rounded-full bg-surface-container-low font-label-lg text-label-lg">Keep</button></div>`}`)}
+let confirmDel=false;
+function mine(){const M=L.filter(x=>x.mine);open('My listings',M.length?M.map(x=>`<button type="button" data-manage="${x.id}" class="flex gap-space-md items-center text-left rounded-xl bg-surface-container-low p-space-sm"><div class="w-20 shrink-0 rounded-lg overflow-hidden">${pic(x)}</div><div class="min-w-0"><p class="font-title-md text-title-md truncate">${esc(x.t)}</p><p class="font-label-lg text-label-lg">${price(x)} · ${x.status==='available'?'Available':x.status==='reserved'?'Reserved':'Sold'}</p><p class="font-label-sm text-label-sm text-on-surface-variant">${x.int.length} interested${x.int.some(i=>!i.seen)?' · <b class="text-error">new messages</b>':''}</p></div></button>`).join(''):'<p class="text-on-surface-variant">You haven\'t listed anything yet.</p><button type="button" class="pl-sell min-h-[44px] rounded-full bg-primary text-on-primary font-label-lg text-label-lg">Sell an Item</button>')}
+// sell form
+let pics=[];
+const drawPics=()=>{$('fPics').innerHTML=pics.map((p,i)=>`<span class="relative"><img src="${p}" alt="Photo ${i+1}"/><button type="button" data-rmpic="${i}" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-inverse-surface text-inverse-on-surface text-xs" aria-label="Remove photo">×</button></span>`).join('')};
+const shrink=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.72))};im.onerror=()=>r(null);im.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(f)});
+$('fFile').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,3-pics.length)){const d=await shrink(f);if(d)pics.push(d)}e.target.value='';drawPics()});
+$('fFree').addEventListener('change',e=>{$('fP').disabled=e.target.checked;if(e.target.checked){$('fP').value=0;$('fNeg').checked=false}});
+function openSell(){close();$('plForm').reset();pics=[];drawPics();$('fP').disabled=false;$('fA').value=AREAS.includes(me.tower)?me.tower:'Mulund West';$('fErr').classList.add('hidden');$('plSellM').classList.add('open');$('fT').focus()}
+$('plForm').addEventListener('submit',e=>{e.preventDefault();const err=m=>{$('fErr').textContent=m;$('fErr').classList.remove('hidden')};
+ const t=$('fT').value.trim(),free=$('fFree').checked,p=free?0:Math.round(+$('fP').value),d=$('fD').value.trim();
+ if(t.length<3)return err('Please say what you\'re selling.');
+ if(!free&&!(p>0))return err('Enter a price, or tick "Give away free".');
+ if(/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t+' '+d))return err('Please remove the phone number. Buyers message you through the site.');
+ if(/\b(medicine|tablets?|syrup|alcohol|liquor|whisky|wine|beer|knife|gun|pistol|puppy|kitten|parrot)\b/i.test(t+' '+d))return err('This looks like an item that isn\'t allowed. Check the list under Safe buying & selling.');
+ const x={id:'pl'+Date.now(),cat:$('fC').value,t,p,cond:$('fCond').value,neg:!free&&$('fNeg').checked,area:$('fA').value,seller:myName+', '+$('fA').value,mine:true,pick:$('fPick').value.trim(),d,at:Date.now(),status:'available',pics:pics.slice(),int:[]};
+ L.unshift(x);save();close();cat='all';chips();grid();toast('Your item is listed!');document.getElementById('preloved').scrollIntoView({behavior:'smooth'})});
+// events
+document.addEventListener('click',async e=>{if(e.target.classList&&e.target.classList.contains('pl-modal')){close();confirmDel=false;return}const b=e.target.closest('button,label');if(!b)return;const D=b.dataset||{};const X=id=>L.find(x=>x.id===id);
+ if(b.classList.contains('pl-x')||e.target.classList.contains('pl-modal')){close();confirmDel=false;return}
+ if(b.classList.contains('pl-sell')){openSell();return}
+ if(b.id==='plMine'){mine();return}
+ if(D.pc){cat=D.pc;chips();grid();return}
+ if(D.open){detail(X(D.open));return}
+ if(D.int){interest(X(D.int));return}
+ if(D.send){const x=X(D.send),m=$('iMsg').value.trim(),o=$('iOffer')?+$('iOffer').value:0;if(m.length<2){$('iErr').textContent='Please write a short message.';$('iErr').classList.remove('hidden');return}
+  x.int.push({who:myName+', '+(me.tower||'Mulund'),msg:m,offer:o>0?o:null,at:Date.now()});save();myInt.add(x.id);LS.set('ms_pl_myint',[...myInt]);close();grid();toast('Message sent. She\'ll reply here.');return}
+ if(D.save){saved.has(D.save)?saved.delete(D.save):saved.add(D.save);LS.set('ms_pl_saved',[...saved]);grid();return}
+ if(D.manage){confirmDel=false;manage(X(D.manage));return}
+ if(D.st){const[id,s]=D.st.split(':');const x=X(id);x.status=s;if(s==='available')delete x.buyer;save();grid();manage(x);toast(s==='sold'?'Marked as sold. Congratulations!':'Listing is available again');return}
+ if(D.res){const[id,k]=D.res.split(':');const x=X(id);x.status='reserved';x.buyer=x.int[+k].who;save();grid();manage(x);toast('Reserved. She\'s been told.');return}
+ if(D.price){const x=X(D.price);const v=Math.round(+$('mPrice').value);if(!(v>=0))return;x.p=v;save();grid();manage(x);toast('Price updated');return}
+ if(D.del){confirmDel=true;manage(X(D.del));return}
+ if(D.delno){confirmDel=false;manage(X(D.delno));return}
+ if(D.delok){L=L.filter(x=>x.id!==D.delok);save();confirmDel=false;close();grid();toast('Listing deleted');return}
+ if(D.rmpic){pics.splice(+D.rmpic,1);drawPics();return}
+ if(D.rep){const x=X(D.rep);open('Report listing',`<p>${esc(x.t)}</p>${['Prohibited item','Looks like a scam','Wrong or misleading details','Seller is a business, not a member','Something else'].map((r,i)=>`<label class="flex items-center gap-2 min-h-[40px]"><input type="radio" name="prr" value="${esc(r)}" ${i?'':'checked'} class="w-5 h-5 accent-[#0f5238]"/>${r}</label>`).join('')}<button type="button" data-repok="${x.id}" class="min-h-[44px] rounded-full bg-error text-on-error font-label-lg text-label-lg">Report</button>`);return}
+ if(D.repok){const x=X(D.repok),M=window.MS_MOD;const reason=(document.querySelector('input[name=prr]:checked')||{}).value||'Something else';
+  if(M){const id='pl:'+x.id,ex=M.item(id);const reports=(ex?.reports||[]).concat([{reason,at:Date.now()}]);M.upsert({id,topic:'Bazaar listing',text:x.t+' · '+(x.p?rs(x.p):'Free')+' · '+x.area,author:x.seller,area:x.area,anon:false,at:ex?.at||Date.now(),reason:'reported',reports,status:reports.length>=M.HIDE_NAMED_AT||/scam|Prohibited/.test(reason)?'pending':'open'});M.addMine(id)}
+  close();grid();toast('Thanks. An admin will review this listing.');return}
+});
+['plQ','plArea','plSort','plHideSold'].forEach(id=>$(id).addEventListener(id==='plQ'?'input':'change',e=>{q=$('plQ').value.trim().toLowerCase();ar=$('plArea').value;sort=$('plSort').value;hideSold=$('plHideSold').checked;grid()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// top "List an Item" button and the Pre-Loved tab lead here
+const top=[...document.querySelectorAll('button')].find(b=>/List an Item/.test(b.textContent));if(top){top.removeAttribute('onclick');top.classList.add('pl-sell')}
+chips();grid();
+}</script>
+
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden bg-inverse-surface text-inverse-on-surface rounded-full px-5 py-3 shadow-xl flex items-center gap-space-sm transition-all" id="bazaar-toast">
+<span class="material-symbols-outlined text-primary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg" id="bazaar-toast-text"></span>
+</div>
+</div>
+<script>
+  (function() {
+    const filterButtons = document.querySelectorAll('.filter-tab');
+    const cards = document.querySelectorAll('.bazaar-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    let featuredJoined = false;
+    window.joinFeaturedGroupBuy = function() {
+      if (featuredJoined) {
+        openToast('You have already joined the Ratnagiri Alphonso Group Buy!');
+        return;
+      }
+      featuredJoined = true;
+      const countEl = document.getElementById('featured-flats-count');
+      const percentEl = document.getElementById('featured-percent');
+      const ringEl = document.getElementById('featured-progress-ring');
+      const btnEl = document.getElementById('join-featured-btn');
+
+      countEl.textContent = '19';
+      percentEl.textContent = '76%';
+      ringEl.setAttribute('stroke-dashoffset', '39.2');
+      btnEl.innerHTML = '<span class="material-symbols-outlined text-lg" style="font-variation-settings: \'FILL\' 1;">check_circle</span><span>Joined (19 Flats)</span>';
+      openToast('Welcome! Your flat is added to the Ratnagiri Alphonso Group Buy.');
+    };
+
+    let toastTimer;
+    window.openToast = function(message) {
+      const toast = document.getElementById('bazaar-toast');
+      const text = document.getElementById('bazaar-toast-text');
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    };
+  })();
+</script></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-md text-body-md"><span>© 2026 Mulund Sisterhood — a women's community for Mulund.</span><span class="font-label-sm text-label-sm text-on-surface-variant">Built with warmth for our neighborhood · <a href="partner.html" class="underline">Partner login</a></span></div></footer><script>{const ph=(img)=>{if(img.dataset.gs)return;img.dataset.gs=1;const alt=img.alt||'';const small=(img.width&&img.width<60)||/logo|profile|avatar/i.test(alt);
+const svg=small?`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#2d6a4f"/><text x="20" y="26" font-family="sans-serif" font-size="16" font-weight="700" fill="#b1f0ce" text-anchor="middle">${/logo/i.test(alt)?'MS':(alt.trim()[0]||'G').toUpperCase()}</text></svg>`
+:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b1f0ce"/><stop offset=".55" stop-color="#2d6a4f"/><stop offset="1" stop-color="#0f5238"/></linearGradient></defs><rect width="400" height="260" fill="url(#g)"/><circle cx="320" cy="60" r="34" fill="#ffdea8" opacity=".8"/><path d="M0 210 Q100 150 200 200 T400 180 V260 H0Z" fill="#0f5238" opacity=".55"/><path d="M0 230 Q120 190 240 225 T400 215 V260 H0Z" fill="#845145" opacity=".45"/></svg>`;
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);};
+document.querySelectorAll('img').forEach(i=>{if(/^https?:/.test(i.getAttribute('src')||''))ph(i)});
+document.querySelectorAll('[style*="url("]').forEach(e=>{if(/url\(['"]?https?:/.test(e.getAttribute('style')))e.style.backgroundImage='linear-gradient(135deg,#b1f0ce,#2d6a4f 55%,#0f5238)'});}</script><div class="gs-tabbar xl:hidden"><a href="index.html" class="gs-tab"><span class="material-symbols-outlined">forum</span><span>Community</span></a><a href="wellness.html" class="gs-tab"><span class="material-symbols-outlined">spa</span><span>Wellness</span></a><a href="kids.html" class="gs-tab"><span class="material-symbols-outlined">child_care</span><span>Kids</span></a><a href="bazaar.html" class="gs-tab on"><span class="material-symbols-outlined">storefront</span><span>Mulund Bazaar</span></a><a href="getaways.html" class="gs-tab"><span class="material-symbols-outlined">flight_takeoff</span><span>Getaways</span></a><a href="events.html" class="gs-tab"><span class="material-symbols-outlined">event</span><span>Events</span></a><a href="festive.html" class="gs-tab"><span class="material-symbols-outlined">celebration</span><span>Festive</span></a><a href="verify.html" class="gs-tab"><span class="material-symbols-outlined">verified_user</span><span>Verify Resident</span></a></div></body></html>
